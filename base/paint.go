@@ -136,6 +136,10 @@ func (f *Frame) paintElement(i int32) {
 	if n.Flags&flagClip != 0 {
 		canvas.Clip(r)
 		defer canvas.Unclip()
+		if s := extra.scrollState; s != nil && s.sideways {
+			// Capture the area's clip before its children open clips of their own.
+			s.viewportClip = canvas.ClippedRect(f.bounds)
+		}
 	}
 
 	hasHit := n.Flags&flagHasHit != 0 && !n.ID.IsZero()
